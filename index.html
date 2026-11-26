@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Dashboard stok dan tanggal kedaluwarsa Buana Kosmetik: risiko FEFO, prediksi permintaan, dan rencana aksi.">
+<title>Buana Kosmetik – Dashboard Stok & Kedaluwarsa</title>
+<link rel="icon" href="assets/images/cat-K05.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><div class="wrap"><div class="logo">BUANA<small>KOSMETIK</small></div>
+<nav><a href="#ringkasan">Ringkasan</a><a href="#koleksi">Koleksi</a><a href="#risiko">Risiko</a><a href="#prediksi">Prediksi</a><a href="#supplier">Supplier</a><a href="#aksi">Aksi</a><a href="#laporan">Laporan</a></nav></div></header>
+
+<main>
+<div class="wrap hero" id="ringkasan">
+ <div>
+  <p style="color:var(--deep);font-size:15px">Data per <span id="tgl"></span></p>
+  <h1>Stok sehat,<br>tanggal aman.</h1>
+  <p class="lead">Pantau batch yang mendekati kedaluwarsa, prediksi barang yang tidak sempat terjual, dan tahu apa yang harus dilakukan hari ini.</p>
+  <div class="badges" id="badges"></div>
+  <a class="btn" href="#aksi">Lihat rencana aksi</a>
+ </div>
+ <div class="hero-vis"><img src="assets/images/hero.jpg" alt="Koleksi produk Buana Kosmetik" fetchpriority="high" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/images/hero.svg'}">
+ <div class="panel"><h3>Perlu ditindak sekarang</h3><p class="sub">Batch dengan nilai berisiko terbesar, kedaluwarsa dalam 30 hari atau sudah lewat.</p><div id="urgent"></div></div></div>
+</div>
+
+<div class="cats"><div class="wrap" id="catbar" role="group" aria-label="Filter kategori"></div></div>
+
+<div class="wrap">
+<section id="koleksi"><div class="head"><h2>Koleksi produk</h2><p>Klik kategori untuk memfilter seluruh dashboard.</p></div><div class="kol" id="kolGrid"></div></section>
+
+<section><div class="head"><h2>Angka utama</h2><p id="filterNote"></p></div><div class="kpis" id="kpis"></div></section>
+
+<section id="risiko"><div class="head"><h2>Risiko kedaluwarsa</h2><p>Setiap batch dihitung dengan prinsip FEFO: yang paling cepat kedaluwarsa dijual lebih dulu, memakai kecepatan jual 60 hari terakhir.</p></div>
+<div class="grid2"><div class="box"><h3>Nilai stok menurut sisa umur</h3><p class="note">Nilai dalam harga beli. Bagian gelap diprediksi tidak terjual sebelum kedaluwarsa.</p><div class="cv"><canvas id="cRisk"></canvas></div></div>
+<div class="box"><h3>Peta kategori</h3><p class="note">Klik baris untuk memfilter seluruh halaman.</p><div class="tw"><table id="catTab"></table></div></div></div></section>
+
+<section id="prediksi"><div class="head"><h2>Prediksi permintaan</h2><p id="fcNote"></p></div>
+<div class="grid2"><div class="box"><h3>Unit terjual per bulan</h3><p class="note">Garis putus-putus adalah tren linear enam bulan terakhir. November disetarakan ke 30 hari.</p><div class="cv"><canvas id="cFc"></canvas></div></div>
+<div class="box" id="supplier"><h3>Kualitas supplier</h3><p class="note">Persentase barang rusak dan retur dari seluruh barang keluar.</p><div class="cv"><canvas id="cSup"></canvas></div></div></div></section>
+
+<section id="aksi"><div class="head"><h2>Rencana aksi</h2><p>Tiga keputusan yang bisa dijalankan minggu ini, dihitung dari data yang sedang difilter.</p></div>
+<div class="acts" id="acts"></div>
+<div style="margin-top:32px"><div class="tabs"><button data-t="b" aria-pressed="true">Batch prioritas</button><button data-t="r" aria-pressed="false">Daftar restock</button></div>
+<div class="box"><div class="tw"><table id="tab"></table></div><button class="more" id="more">Tampilkan semua</button></div></div></section>
+
+<section id="laporan"><div class="head"><h2>Laporan ringkas</h2><p>Seluruh toko, tanpa filter kategori.</p></div><div class="rep" id="rep"></div></section>
+</div>
+</main>
+<footer><div class="wrap"><div class="logo" style="font-size:30px">BUANA KOSMETIK</div><p>Dataset dummy untuk simulasi Perancangan Aplikasi Pencatatan Stok dan Tanggal Kedaluwarsa Produk. Seluruh nama supplier, harga, dan jumlah bersifat fiktif.</p></div></footer>
+
+
+<script src="assets/vendor/chart.umd.js"></script>
+<script src="data/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
